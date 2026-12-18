@@ -1,15 +1,17 @@
 import { Link, Stack, router } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import TaskItems from '../components/TaskItems';
-import { TASKS } from "../data/task";
+import { useTasks } from "../context/TaskContext";
 
 
 export default function HomeScreen() {
+    const { tasks } = useTasks();
+    const sortedTasks = [...tasks.filter((task) => !task.completed), ...tasks.filter((task) => task.completed)];
     return (
        
         <View style={styles.screen}>
             <FlatList
-                data={TASKS}
+                data={sortedTasks}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
                     <Link href={`/task/${item.id}`} asChild >

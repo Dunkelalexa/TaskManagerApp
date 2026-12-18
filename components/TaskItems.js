@@ -1,13 +1,16 @@
 import { Text, View, Pressable, StyleSheet } from "react-native";
+import { useTasks } from "../context/TaskContext";
 
 export default function TaskItems({ task, ...props }) {
+    const { toggleTask } = useTasks();
     return (
-        <Pressable {...props} style={[styles.row, { borderLeftColor: task.color }]}>
-            <View style={[styles.checkbox, task.completed && styles.checkboxDone]}>     
+        <Pressable {...props} style={[styles.row, { borderLeftColor: task.color }, task.completed && styles.rowDone]}>
+            <Pressable onPress={() => toggleTask(task.id)}
+                style={[styles.checkbox, task.completed && styles.checkboxDone]}>     
                 {task.completed && <Text style={styles.check}>✓</Text>}                 
-            </View>
+            </Pressable>
             <View style={styles.texts}>
-                <Text style={styles.title}>{task.title}</Text>
+                <Text style={[styles.title, task.completed && styles.titleDone]}>{task.title}</Text>
                 <Text style={styles.description}>{task.description}</Text>
             </View>
         </Pressable>
@@ -32,4 +35,6 @@ const styles = StyleSheet.create({
     check: { color: "#F2F1EC", fontSize: 14, fontWeight: "bold" },   
     title: { fontSize: 17, fontWeight: "bold", color: "#2B2B2B" },
     description: { fontSize: 13, color: "#5E5E5E" },
+    rowDone: { opacity: 0.6 },
+    titleDone: { textDecorationLine: "line-through" },
 });

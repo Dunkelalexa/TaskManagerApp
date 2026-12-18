@@ -1,9 +1,10 @@
 import { Link, Stack, router, useLocalSearchParams } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { getTask } from "../../data/task";
+import { useTasks } from "../../context/TaskContext";
 
 export default function TaskScreen() {
 	const { id } = useLocalSearchParams();
+	const { getTask, deleteTask } = useTasks();
 	const task = getTask(id);
 
 	if (!task) {
@@ -43,6 +44,14 @@ export default function TaskScreen() {
 					<Text style={styles.buttonSolidText}>Edit</Text>
 				</Pressable>
 			</View>
+
+			<Pressable style={styles.buttonDelete} onPress={() => {
+				deleteTask(task.id);
+				router.back();
+			}}>
+				<Text style={styles.buttonDeleteText } > Delete Task</Text>
+
+			</Pressable>
 		</View>
 	);
 }
@@ -67,4 +76,9 @@ const styles = StyleSheet.create({
 	buttonOutlineText: { fontSize: 15, fontWeight: "bold", color: "#2B2B2B" },
 	buttonSolid: { flex: 1, padding: 14, borderRadius: 14, alignItems: "center", backgroundColor: "#5a5caf" },
 	buttonSolidText: { fontSize: 15, fontWeight: "bold", color: "#ffdbe7" },
+	buttonDelete: {
+		padding: 14, borderRadius: 14, alignItems: "center",
+		borderWidth: 2, borderColor: "#c94f6d", backgroundColor: "#F2F1EC",
+	},
+	buttonDeleteText: { fontSize: 15, fontWeight: "bold", color: "#c94f6d" }
 });
